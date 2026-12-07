@@ -14,7 +14,8 @@
 /.zed
 /auth.json
 /node_modules
-/public/build
+# /public/build sengaja TIDAK diabaikan: shared hosting tidak punya Node,
+# jadi aset dibangun di laptop (npm run build) lalu ikut di-commit.
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage

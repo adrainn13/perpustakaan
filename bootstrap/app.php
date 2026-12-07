@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\Admin;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,8 +13,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Percayai proxy hosting (Hostinger/Vercel) agar URL terbaca https.
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
-            'admin' => \App\Http\Middleware\Admin::class,
+            'admin' => Admin::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

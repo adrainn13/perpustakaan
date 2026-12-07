@@ -15,10 +15,6 @@ git pull --ff-only
 echo "==> Dependensi PHP"
 composer install --no-dev --optimize-autoloader --no-interaction
 
-echo "==> Build aset frontend"
-npm ci
-npm run build
-
 echo "==> Migrasi database"
 php artisan migrate --force
 
